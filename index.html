@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    
+</head>
+
+<body>
+    
+    <form id="ageForm">
+        <label for="birthdate">Enter your birthdate:</label>
+        <input type="date" id="birthdate" required>
+        <button type="submit">Calculate Age</button>
+    </form>
+    <p id="result"></p>
+
+    <script>
+        // Handle form submission
+        document.getElementById("ageForm").addEventListener("submit", 
+        function(event) {
+             
+            event.preventDefault(); // Stop page reload
+
+            const dateInput = document.getElementById("birthdate").value;
+            const resultParagraph = document.getElementById("result");
+
+            // Execute the calculation function
+            const age = calculateAge(dateInput);
+
+            // Display result based on output type
+            if (typeof age === "string") {
+                resultParagraph.innerText = age; // Display error messages
+            } else {
+                resultParagraph.innerText = `Result: ${age.formatted}`; // Display structured age
+            }
+        });
+
+        // The age calculation function
+        function calculateAge(birthDateString) {
+            const today = new Date();
+            const birthDate = new Date(birthDateString);
+
+            if (isNaN(birthDate.getTime())) {
+                return "Invalid Date Format.";
+            }
+
+            if (birthDate > today) {
+                return "Birth date cannot be in the future.";
+            }
+
+            let years = today.getFullYear() - birthDate.getFullYear();
+            let months = today.getMonth() - birthDate.getMonth();
+            let days = today.getDate() - birthDate.getDate();
+
+            if (days < 0) {
+                const previousMonth = new Date(today.getFullYear(), today.getMonth(), 0);
+                days += previousMonth.getDate();
+                months--;
+            }
+
+            if (months < 0) {
+                months += 12;
+                years--;
+            }
+
+            return {
+                years: years,
+                months: months,
+                days: days,
+                formatted: `${years} Years, ${months} Months, and ${days} Days`
+            };
+        }
+    </script>
+</body>
+
+</html>
